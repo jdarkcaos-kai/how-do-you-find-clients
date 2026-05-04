@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How do you find clients?</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #161b22;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        .button {
+            background-color: #58a6ff;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .email-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>How do you find clients?</h1>
+        <p>Conecta freelancers con potenciales clientes de manera eficiente.</p>
+    </header>
+    <div id="clientes-container"></div>
+    <div class="email-section">
+        <h2>¿Te interesa este producto?</h2>
+        <input type="email" id="email-input" placeholder="Tu email" required>
+        <button class="button" id="subscribe-button">Quiero acceso anticipado</button>
+        <p id="waitlist-count"></p>
+    </div>
+    <script>
+        async function fetchClientes() {
+            try {
+                const response = await fetch('/clientes');
+                const data = await response.json();
+                const container = document.getElementById('clientes-container');
+                container.innerHTML = '';
+                data.forEach(cliente => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `<h3>${cliente.nombre}</h3><p>${cliente.descripcion}</p>`;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error al cargar clientes:', error);
+            }
+        }
+
+        async function fetchWaitlistCount() {
+            try {
+                const response = await fetch('/waitlist/count');
+                const data = await response.json();
+                document.getElementById('waitlist-count').innerText = `${data.count} personas ya están en la lista`;
+            } catch (error) {
+                console.error('Error al cargar contador de espera:', error);
+            }
+        }
+
+        async function subscribeEmail() {
+            const email = document.getElementById('email-input').value;
+            try {
+                const response = await fetch('/waitlist', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email })
+                });
+                if (response.ok) {
+                    document.getElementById('email-input').value = '';
+                    alert('¡Anotado! Te avisamos cuando lancemos.');
+                    fetchWaitlistCount();
+                } else {
+                    alert('Error al suscribirse. Inténtalo de nuevo.');
+                }
+            } catch (error) {
+                console.error('Error al suscribirse:', error);
+            }
+        }
+
+        document.getElementById('subscribe-button').addEventListener('click', subscribeEmail);
+        window.onload = () => {
+            fetchClientes();
+            fetchWaitlistCount();
+        };
+    </script>
+</body>
+</html>

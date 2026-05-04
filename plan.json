@@ -1,0 +1,44 @@
+{
+  "id": "P-0004",
+  "source_idea_id": "I-0039",
+  "name": "How do you find clients?",
+  "problem": "Los freelancers tienen dificultades para encontrar y gestionar clientes de manera eficiente.",
+  "audience": "Freelancers y profesionales independientes que buscan optimizar la captación de clientes.",
+  "mvp": "Una plataforma que conecta freelancers con potenciales clientes mediante un sistema de búsqueda y filtrado basado en habilidades y necesidades.",
+  "stack": [
+    "React",
+    "Node.js",
+    "MongoDB"
+  ],
+  "roadmap": [
+    "Investigar necesidades de los freelancers",
+    "Desarrollar la interfaz de usuario",
+    "Implementar el sistema de búsqueda y filtrado"
+  ],
+  "risks": [
+    "Falta de adopción por parte de los usuarios",
+    "Competencia en el mercado",
+    "Dificultades técnicas en la integración de funciones"
+  ],
+  "category": "freelance",
+  "priority": "alta",
+  "source": "reddit",
+  "status": "draft",
+  "notes": "",
+  "plan_generated_at": "2026-05-04T04:02:16.570976Z",
+  "build_generated_at": null,
+  "build_path": "",
+  "build_template": "",
+  "build_status": "not_built",
+  "audit_generated_at": null,
+  "audit_status": "",
+  "audit_summary": "",
+  "audit_report_path": "",
+  "llm_audit_generated_at": null,
+  "llm_audit_status": "",
+  "llm_audit_summary": "",
+  "llm_audit_report_path": "",
+  "llm_audit_model": "",
+  "created_at": "2026-05-04T04:02:10.557934Z",
+  "updated_at": "2026-05-04T04:02:16.570982Z"
+}

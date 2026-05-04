@@ -1,0 +1,10 @@
+{
+  "name": "P-0004",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'TODO: definir comando dev'",
+    "build": "echo 'TODO: definir build real'",
+    "start": "echo 'TODO: definir start real'"
+  }
+}
